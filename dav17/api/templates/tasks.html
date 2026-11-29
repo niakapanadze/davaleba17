@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>Movies ORM Tasks</title>
+</head>
+<body>
+    <h1>🎬 ფილმების ORM დავალებები</h1>
+
+    <h2>1. ფასის ზრდადობით</h2>
+    <ul>
+        {% for movie in q1_cheapest_order %}
+            <li>{{ movie.title }} — {{ movie.price }} ₾</li>
+        {% endfor %}
+    </ul>
+
+    <h2>2. 5 ყველაზე იაფი ფილმი</h2>
+    <ul>
+        {% for movie in q2_top5_cheapest %}
+            <li>{{ movie.title }} — {{ movie.price }} ₾</li>
+        {% endfor %}
+    </ul>
+
+    <h2>3. მაღალი რეიტინგი (8.0+) და ხანგრძლივობა > 2 საათი</h2>
+    <ul>
+        {% for movie in q3_high_rating_over_2h %}
+            <li>{{ movie.title }} — რეიტინგი: {{ movie.rating }}, {{ movie.duration }} წთ</li>
+        {% endfor %}
+    </ul>
+
+    <h2>4. მხოლოდ დასახელება და რეჟისორი</h2>
+    <ul>
+        {% for item in q4_title_and_director %}
+            <li>{{ item.title }} — {{ item.director }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>5. ფასი 20–80 ლარის ფარგლებში</h2>
+    <ul>
+        {% for movie in q5_price_20_to_80 %}
+            <li>{{ movie.title }} — {{ movie.price }} ₾</li>
+        {% endfor %}
+    </ul>
+
+    <h2>6. სათაური იწყება „S“-ით ან „The“-ით</h2>
+    <ul>
+        {% for movie in q6_starts_s_or_the %}
+            <li>{{ movie.title }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>7. > 150 წუთი ან < 30 ლარი</h2>
+    <ul>
+        {% for movie in q7_over_150m_or_under_30gel %}
+            <li>{{ movie.title }} — {{ movie.duration }} წთ / {{ movie.price }} ₾</li>
+        {% endfor %}
+    </ul>
+
+    <h2>8. (Sci-Fi და rating > 8) ან Christopher Nolan</h2>
+    <ul>
+        {% for movie in q8_scifi_high_or_nolan %}
+            <li>{{ movie.title }} — {{ movie.genre }}, რეიტინგი: {{ movie.rating }}, რეჟისორი: {{ movie.director }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>9. რეიტინგი > ფასი</h2>
+    <ul>
+        {% for movie in q9_rating_gt_price %}
+            <li>{{ movie.title }} — რეიტინგი: {{ movie.rating }}, ფასი: {{ movie.price }} ₾</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
